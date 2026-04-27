@@ -44,6 +44,17 @@ class Scorer:
         data = []
         dataset_path = file_path or self.dataset_path
         
+        # 如果是相對路徑，嘗試相對於 generator 的上層目錄
+        if not os.path.isabs(dataset_path):
+            # 首先嘗試相對於當前工作目錄
+            if not os.path.exists(dataset_path):
+                # 再嘗試相對於 generator 目錄的上層
+                current_dir = os.path.dirname(os.path.abspath(__file__))
+                parent_dir = os.path.dirname(current_dir)
+                potential_path = os.path.join(parent_dir, dataset_path)
+                if os.path.exists(potential_path):
+                    dataset_path = potential_path
+        
         try:
             with open(dataset_path, 'r', encoding='utf-8') as f:
                 for line in f:
