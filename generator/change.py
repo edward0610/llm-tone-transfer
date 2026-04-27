@@ -24,10 +24,9 @@ class BreezeParaphraser:
             device_map="auto"
         )
 
-        # 參考 dataset.jsonl 的 DataPromptBuilder
-        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        dataset_path = os.path.join(root_dir, "dataset.jsonl")
-        self.data_prompter = DataPromptBuilder1(dataset_path)
+        # 參考 dataset_test.jsonl 的 DataPromptBuilder
+        # DataPromptBuilder1 會自動找到正確的 src/data/dataset_test.jsonl 路徑
+        self.data_prompter = DataPromptBuilder1()
 
         print(f"✅ Breeze Paraphraser 已載入")
 
