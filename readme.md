@@ -86,6 +86,39 @@ HUGGINGFACE_TOKEN=你的_huggingface_token
 GROQ_API_KEY=你的_qroq_api_key
 OPENAI_API_KEY=你的_openai_api_key
 ```
+## 執行主程式
+
+```bash
+cd generator
+python main.py
+```
+
+**說明**:
+- 用 3 個模型對每句進行語氣轉換
+- 用 2 種 prompt 類型 (Basic/Data)
+- **Data 類型會自動從 `dataset_test.jsonl` 載入每個等級前30句作為 few-shot 範例**
+- 自動評分並保存結果
+
+**輸出**:
+- 結果保存到 `results/generator/` 目錄下的 CSV 檔案
+- 每個模型 + few-shot 配置都有對應的結果資料
+
+**說明**: 
+現在只有一種 few-shot 配置 (30x4)，即每個等級前 30 句作為範例
+
+---
+
+## 常見問題
+
+**Q: 執行時出現「找不到 dataset_test.jsonl」?**
+A: 確認 `src/data/dataset_test.jsonl` 檔案存在，路徑應相對於專案根目錄。
+
+**Q: API 金鑰錯誤?**
+A: 檢查 `.env` 檔案是否正確設定，金鑰是否有效。
+
+**Q: 如何修改每個等級 few-shot 的句子數量?**
+A: 在 `generator/generator.py` 中找到 `DataPromptBuilder1()` 並修改 `sample_size` 參數，例如 `DataPromptBuilder1(sample_size=50)`。
+
 ## 現有結果比較
 ### scorer
 
